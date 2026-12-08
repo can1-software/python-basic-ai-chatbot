@@ -1,0 +1,34 @@
+- LLM, önceki tokenlara göre bir sonraki token'ın olasılığını hesaplayıp ona göre cevap döndürür
+
+- Transformer, GPT, Gemini gibi bir çok LLM temelini oluşturan sinir ağı mimarisidir. 
+En önemli mekanizmalarından biri Attention mekanizmasıdır.
+
+- Attention (dikkat mekanizması), önceki tokenlardan hangisne daha çok dikkat edeceğini belirler
+Mesala John dropped the glass because it was slippery. derken it kelimesinin glass olma ihtimalinin 
+daha çok olduğunu dikkat eder
+
+- Token, Metnin küçük bir parçası (glass)
+- Token ID, token'ın sayısal karşılığı 
+- Tokenization, metni tokenlara ayırma işlemi
+- Tokenizer, Bu işlemi gerçekleştiren araç
+
+- inference, eğilmiş bir model ile tahmin ve çıktı üretme
+- pre_trained model, eğitilmiş model
+- inference, modeli kullanarak cevap üretme
+
+- temperature, 0'a ne kadar yakınsa o kadar tutarlı cevaplar üretir
+
+- top-k, Aday token sayısı,
+- top-p, aday tokenların toplam olasılığı
+
+- max_completion_tokens = 200, en fazla ne kadar tokenlık cevap üreteceğini belirliyoruz
+
+- context_window, modelin işleyebileceği toplam bağlam miktarıdır.
+
+- Attention: Token'lar arasındaki ilişkileri değerlendirir.
+
+- Autoregressive Generation: Her yeni üretilen token'ı kullanarak sıradaki token'ı üretme işlemidir.
+
+
+
+

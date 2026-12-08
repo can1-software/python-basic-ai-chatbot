@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic AI Chatbot</title>
+
+    <!-- Tailwind CSS kütüphanesi. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Markdown metnini HTML'e dönüştürür. -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Zararlı HTML içeriklerini temizler. -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+
+    <style type="text/tailwindcss">
+
+        .message {
+            @apply min-w-0 max-w-[85%] rounded-2xl px-5 py-3 text-sm leading-relaxed whitespace-pre-wrap wrap-break-word;
+        }
+
+        .assistant {
+            @apply self-start bg-slate-800 text-slate-200;
+        }
+
+        .user {
+            @apply self-end bg-blue-600 text-white;
+        }
+
+        .error {
+            @apply self-start bg-red-950 text-red-300;
+        }
+
+        /* Markdown tasarımları. */
+
+        .markdown {
+            @apply whitespace-normal;
+        }
+
+        .markdown h1,
+        .markdown h2,
+        .markdown h3 {
+            @apply mb-3 mt-4 text-lg font-bold;
+        }
+
+        .markdown p {
+            @apply mb-3;
+        }
+
+        .markdown ul {
+            @apply mb-3 list-disc pl-5;
+        }
+
+        .markdown ol {
+            @apply mb-3 list-decimal pl-5;
+        }
+
+        .markdown li {
+            @apply mb-1;
+        }
+
+        .markdown pre {
+            @apply my-3 overflow-x-auto whitespace-pre rounded-xl bg-slate-950 p-4;
+        }
+
+        .markdown code {
+            @apply rounded bg-slate-950 px-1 text-sm text-blue-300;
+        }
+
+        .markdown pre code {
+            @apply bg-transparent p-0;
+        }
+
+        .markdown blockquote {
+            @apply my-3 border-l-4 border-blue-500 pl-4;
+        }
+
+        .markdown a {
+            @apply text-blue-400 underline;
+        }
+
+        .markdown table {
+            @apply my-3 w-full border-collapse;
+        }
+
+        .markdown th,
+        .markdown td {
+            @apply border border-slate-600 p-2 text-left;
+        }
+
+        .markdown > :last-child {
+            @apply mb-0;
+        }
+
+    </style>
+</head>
+
+<body class="bg-slate-950 text-white">
+
+    <main class="mx-auto flex h-dvh max-w-4xl flex-col">
+
+        <header class="border-b border-slate-800 px-6 py-5">
+            <div class="flex items-center gap-3">
+                <div class="rounded-xl bg-blue-600 p-3">
+                    AI
+                </div>
+
+                <div>
+                    <h1 class="text-xl font-semibold">
+                        Basic AI Chatbot
+                    </h1>
+
+                    <p class="text-xs text-slate-400">
+                        Powered by GPT-OSS 20B
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <div id="chat-messages"
+             class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-6">
+
+            <div class="message assistant">Merhaba! Size nasıl yardımcı olabilirim?</div>
+
+        </div>
+
+        <footer class="border-t border-slate-800 p-5">
+
+            <form id="chat-form"
+                  action="/chat"
+                  method="POST"
+                  class="flex gap-3">
+
+                <input
+                    type="text"
+                    name="message"
+                    id="message-input"
+                    placeholder="Mesajınızı yazın..."
+                    autocomplete="off"
+                    required
+                    class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 outline-none focus:border-blue-500"
+                >
+
+                <button
+                    type="submit"
+                    class="rounded-xl bg-blue-600 px-6 py-3 font-medium transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                    Gönder
+                </button>
+
+            </form>
+
+            <p class="mt-3 text-center text-xs text-slate-500">
+                AI tarafından üretilen cevaplar hata içerebilir.
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
